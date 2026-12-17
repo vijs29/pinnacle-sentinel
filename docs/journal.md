@@ -5,6 +5,50 @@
 
 ---
 
+## 2026-12-17 — Data status check: counts since inception, flags never graded against price
+
+Source: read-only queries run on the EC2 server (pinnacle-db-1, database pinnacle_platform) about 13:30 PT on 2026-12-17, the daily quality checks that ran at 12:00 PT the same day, and git on the Mac. Counts were read, not estimated; arithmetic is marked.
+
+### Daily checks (ran 2026-12-17 12:00 PT) — 3 OK, 1 WARN
+- OK: newest EDGAR filing 2026-12-16; every 8-K and 10-K scanned for flags; newest Form 4 transaction 2026-12-16
+- WARN: sentinel_form4_future_dates — 4 Form 4 rows dated after today, newest 2031-01-29 (likely filer date typo). Present on every check for at least 30 days. Not yet handled.
+
+### Counts (database, 2026-12-17)
+- Filings: 378,534; 500 companies (distinct CIK); filing dates 2006-08-07 to 2026-12-16; 64,282 scanned for flags
+  - Form 4 295,563; 8-K 59,688; 10-Q 14,113; DEF 14A 4,574; 10-K 4,537; NT 10-Q 34; NT 10-K 25
+- Insider transactions 740,974; financial facts 873,218; quantitative scores 9,148; watchlist items 0
+- Flags: 18,447 total
+  - insider_transaction / accelerated_insider_selling 15,521 (485 companies)
+  - disclosure: cfo_resignation 2,061 (460 co.), sec_investigation 69, auditor_change 61, sec_subpoena 59, late_filing 57, debt_covenant_violation 46, going_concern 14, whistleblower_complaint 13, financial_restatement 12, material_weakness 8 (7 co.) = 2,400
+  - quantitative: altman_distress 426, sloan_ratio_high 88, beneish_manipulation_risk 12 = 526
+- The earlier figure 2,746 flags cannot be reproduced; non-insider flags today are 2,926 (2,400 + 526, arithmetic).
+- The earlier figure 365,387 filings was an earlier count; it is now 378,534.
+
+### When collection started (database load dates)
+- filings first loaded 2026-07-21; flags first detected 2026-07-22; financial facts and scores first loaded 2026-07-25 (last 2026-12-13); insider transactions first loaded 2026-11-05 (the Form 4 and insider cluster scheduler jobs were committed 2026-11-04, which fits that date)
+- Historical filings back to 2006 were back-filled after that.
+
+### Daily additions, weekdays 2026-12-07 to 2026-12-17 (2026-12-17 is a partial day)
+- Filings 110 to 181 a day (average about 139 over the 9 days); insider rows 176 to 488 (average about 313); new flags 20 to 85, falling over the period as catch-up processing of back-filled history finishes (2026-12-03/04 were larger: 174 and 112 flags, 1,832 insider rows on 12-03)
+
+### Finding: no Sentinel flag has been graded against price
+- pinnacle_sentinel_outcomes returned 0 rows; 0 of 18,447 flags have price_at_filing recorded.
+- Flags are detected and recorded; they are NOT yet validated. Do not describe them as predictive.
+- Caveat for any back-test on the loaded 2006+ history: the 500 companies are today's list, so delisted and bankrupt companies are missing (survivorship bias).
+
+### Quality observations, not yet reviewed
+- 2,061 cfo_resignation flags across 460 of 500 companies looks high; 8 material_weakness flags over 20 years looks low. Sample flagged filings before trusting counts.
+
+### Repo state (git on the Mac, read 2026-12-17)
+- Latest commit 2026-11-09 (crawler tweak). Since the 2026-08-09 journal entry: Form 4 + insider cluster scheduler jobs (2026-11-04), scheduler push alert when a job fails or is missed (2026-11-05), investigation search retries and loud failure (2026-11-05), 10 missing menu pages and a validation status endpoint (2026-11-07), exact stats counts (2026-11-07). No Sentinel commit addresses the future-dated Form 4 warning.
+
+### Next
+- Fix the future-dated Form 4 rows first (small)
+- Pre-register the validation (decisions.md) before running it: hypotheses, horizons 30/90/180/365 days vs SPY, survivorship caveat, correction for 14 flag types tested together
+- Flag quality audit; build price-at-filing and outcome grading
+
+---
+
 ## 2026-08-09 — D-SENTINEL-EARNINGS-001 decision written; /api/universe added
 
 ### /api/universe cross-product endpoint added (INF-018)

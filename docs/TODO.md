@@ -1,9 +1,32 @@
 # Pinnacle Sentinel — Master TODO / Path to Real Launch
 
-**Status:** Living document. Reflects real state as of 2026-07-30.
+**Status:** Living document. Top section refreshed 2026-12-17; everything below it reflects real state as of 2026-07-30.
 **Purpose:** One place to see everything done, in progress, and remaining
 before Sentinel can honestly be called "live" — not just deployed, but
 validated per FOUNDER_OPERATING_MANUAL.md's own standard.
+
+---
+
+## 2026-12-17 refresh — Sentinel
+
+Everything under "Verified" was read from the EC2 database, the daily checks or git on 2026-12-17. The sections below this one are as of 2026-07-30 (some 2026-08-04) and were NOT re-checked; treat their ticks and open boxes as unverified until reviewed.
+
+### Verified (2026-12-17)
+- Daily checks: 3 OK, 1 WARN (4 Form 4 rows dated after today, newest 2031-01-29; present for at least 30 days)
+- 378,534 filings, 500 companies, 18,447 flags; 740,974 insider transactions; 873,218 financial facts; 9,148 quantitative scores; 0 watchlist items
+- 0 outcome rows and 0 flags with price_at_filing: no flag has been graded against price
+- Collection start: filings 2026-07-21, flags 2026-07-22, facts and scores 2026-07-25, insider transactions 2026-11-05
+- Daily additions 2026-12-07 to 2026-12-17: filings 110 to 181, insider rows 176 to 488, flags 20 to 85 (falling as catch-up processing finishes)
+- Quant has SELECT on the Sentinel tables (granted 2026-08-09); sentinel_app has INSERT, SELECT, UPDATE only
+- Latest commit 2026-11-09
+
+### Priority 1 — Sentinel (in this order)
+1. Handle the 4 future-dated Form 4 rows (exclude on ingest and log); this is the persistent WARN, and it was not fixed in at least 30 days
+2. Flag quality audit: sample cfo_resignation (2,061 flags, 460 companies) and material_weakness (8 flags, 7 companies) filings and read them
+3. Pre-register the validation in decisions.md before running it (hypotheses, horizons 30/90/180/365 days vs SPY, survivorship caveat, multiple-testing correction across 14 flag types)
+4. Build price-at-filing and outcome grading (pinnacle_sentinel_outcomes is empty)
+5. Wire Sentinel flags into Quant (D-018) only after step 4 shows they help; Quant joins flag events for display (app/api/main.py line 706) but use in signal logic is not confirmed
+6. Quant's /api/platform/data-inventory text still says insider selling detection is pending, while 15,521 accelerated_insider_selling flags exist (fix in the Quant repo)
 
 ---
 
