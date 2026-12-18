@@ -8,7 +8,7 @@ validated per FOUNDER_OPERATING_MANUAL.md's own standard.
 ---
 
 ## Open — confirm the scheduler runs and logs (INF-040)
-After the Sentinel deploy, on Monday 2026-12-21 after 6:00am ET read the container log for "scheduler: edgar_ingest starting" and "complete", and confirm `sentinel_filings_freshness` stays ok. If the run is missing again, the log now shows why; fix it at the source.
+Sentinel deployed 2026-12-18 (logging live, `calibration_day` 127 on the live site). On Monday 2026-12-21 after 6:00am ET read the container log for "scheduler: edgar_ingest starting" and "complete": each must appear exactly ONCE (the 12-18 start-up log showed two application start-ups 2 seconds apart, both process [1], RestartCount 0; sequential, not two schedulers, but not explained). Confirm `sentinel_filings_freshness` stays ok. If the run is missing again, the log now shows why; fix it at the source.
 
 ## Done 2026-12-17 — Calibration day counts trading days (INF-035)
 
