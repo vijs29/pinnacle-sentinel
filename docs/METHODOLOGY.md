@@ -11,6 +11,10 @@
 
 ## Latest Methodology Updates (newest first)
 
+### Calibration day counts trading days (INF-035, 2026-12-17)
+
+The public calibration-day counter now counts completed NYSE trading days since launch (2026-06-18). Weekends and market holidays are skipped. On 2026-12-17 the value is 126 (the old weekday-only count read 130).
+
 ### 2026-08-09 — Six-State Signal Lifecycle + Earnings Extraction
 
 **Sentinel's new role — not just flags, but timing:**

@@ -10,6 +10,18 @@
 
 ---
 
+## INF-035 — Calibration day counts trading days, not weekdays (2026-12-17)
+
+**Decision:** the public calibration-day counter counts completed NYSE trading days since the 2026-06-18 launch. Weekends and stock-market holidays are not counted.
+
+**Why:** the old inline loop counted every Monday to Friday, so each market holiday added a day that never traded (130 vs the correct 126 on 2026-12-17).
+
+**Method:** `app/trading_days.py` holds the holiday rules (same calendar as pinnacle-infra, one-off closures included). `trading_days_since_launch` counts days from launch up to, not including, today. A test fails if `/api/stats` goes back to an inline weekday loop. Full design: pinnacle-infra decisions INF-035.
+
+**Status:** ✅ Implemented 2026-12-17. Live after the Ansible deploy.
+
+---
+
 ## D-SIGNAL-LIFECYCLE-001 — Sentinel's role in six-state signal lifecycle (2026-08-09)
 
 **Context:** The six-state signal lifecycle model (D-SIGNAL-LIFECYCLE-001 in hub

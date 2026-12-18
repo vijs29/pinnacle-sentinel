@@ -7,6 +7,11 @@ validated per FOUNDER_OPERATING_MANUAL.md's own standard.
 
 ---
 
+## Done 2026-12-17 — Calibration day counts trading days (INF-035)
+
+- [x] Public `/api/stats` calibration day no longer counts weekends or market holidays (126 on 2026-12-17, was 130). Tests and mutation checks done.
+- [ ] After deploy: confirm `/api/stats` `calibration_day` is 126 on 2026-12-17.
+
 ## 2026-12-17 refresh — Sentinel
 
 Everything under "Verified" was read from the EC2 database, the daily checks or git on 2026-12-17. The sections below this one are as of 2026-07-30 (some 2026-08-04) and were NOT re-checked; treat their ticks and open boxes as unverified until reviewed.

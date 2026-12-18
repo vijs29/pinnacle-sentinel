@@ -5,6 +5,16 @@
 
 ---
 
+## 2026-12-17 — Public calibration day now counts trading days only (INF-035)
+
+The public "calibration day" counter on `/api/stats` counted every weekday since the 2026-06-18 launch, so market holidays were counted as trading days. The count on 2026-12-17 read 130; the correct count is 126 (holidays not counted: 2026-06-19, 2026-07-03, 2026-09-07, 2026-11-26). The counter was a copy of the same weekday-only loop in all four products (Sentinel is one of them).
+
+**Fix:** new `app/trading_days.py` (the NYSE calendar from pinnacle-infra, same file in all four products) with `trading_days_since_launch(launch, today)`; `/api/stats` now calls it. Launch day counts as done once it has closed; today is never counted until it has closed.
+
+**Checks:** 19 new tests in `tests/test_trading_days.py` (published closure table for 2021-2028, counter edge cases, a day-by-day comparison against a brute-force count, and a guard that fails if the old inline weekday loop returns). Mutation checks: 13 deliberate breaks, all caught; clean baseline passes.
+
+**Status:** committed. Deploy with Ansible after close, then check `/api/stats` shows `calibration_day` 126 on 2026-12-17.
+
 ## 2026-12-17 — Data status check: counts since inception, flags never graded against price
 
 Source: read-only queries run on the EC2 server (pinnacle-db-1, database pinnacle_platform) about 13:30 PT on 2026-12-17, the daily quality checks that ran at 12:00 PT the same day, and git on the Mac. Counts were read, not estimated; arithmetic is marked.

@@ -393,13 +393,8 @@ def get_stats():
     from sqlalchemy import text
     from datetime import date, timedelta
 
-    def _trading_days(launch, today):
-        days, current = 0, launch
-        while current < today:
-            if current.weekday() < 5: days += 1
-            current += timedelta(days=1)
-        return days
-    trading_days = _trading_days(date(2026, 6, 18), date.today())
+    from app.trading_days import trading_days_since_launch   # weekends and NYSE holidays are not counted (INF-035)
+    trading_days = trading_days_since_launch(date(2026, 6, 18), date.today())
 
     db = SessionLocal()
     try:
