@@ -7,6 +7,9 @@ validated per FOUNDER_OPERATING_MANUAL.md's own standard.
 
 ---
 
+## Open — confirm the scheduler runs and logs (INF-040)
+After the Sentinel deploy, on Monday 2026-12-21 after 6:00am ET read the container log for "scheduler: edgar_ingest starting" and "complete", and confirm `sentinel_filings_freshness` stays ok. If the run is missing again, the log now shows why; fix it at the source.
+
 ## Done 2026-12-17 — Calibration day counts trading days (INF-035)
 
 - [x] Public `/api/stats` calibration day no longer counts weekends or market holidays (126 on 2026-12-17, was 130). Tests and mutation checks done.

@@ -5,6 +5,10 @@
 
 ---
 
+## 2026-12-18 — Missing 12-17 filings backfilled; scheduler logging fixed (INF-040)
+
+The daily quality check warned that the newest EDGAR filing was 2026-12-16. The database showed the last scheduled ingest on 12-17 and none on 12-18. Ran `python -m app.services.edgar_ingest` by hand inside the Sentinel container: 503 companies polled, 0 failed lookups, 285 new filings (262 dated 12-17, 23 dated 12-18), 2m01s. The cause of the missed scheduled run is unknown because the old log was gone and INFO lines were never written. Fixed the logging (INF-040); 3 new tests. Also added three SEC-verified Form 4 year typos to the infra known list (infra INF-039).
+
 ## 2026-12-18 — Site crawler measures font sizes, colours, contrast and page length (INF-038)
 
 The shared `tools/audit/site_crawl.py` (same file in all five platform repos) now also measures each page's text: size, colour, contrast and page height, and writes a "Style baseline" section plus `site_style_baseline.json` (git-ignored). New file `tools/audit/site_style.py` and `tests/test_site_style.py` (browser tests skip where Playwright is not installed). Read-only; exit code unchanged. Decision, method and plan (shared standard, then enforcement) are in pinnacle-infra decisions INF-038.

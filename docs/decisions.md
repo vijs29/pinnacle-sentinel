@@ -10,6 +10,11 @@
 
 ---
 
+## INF-040 — The scheduler writes its INFO lines to the container log (2026-12-18)
+**Finding:** the 2026-12-18 6:00am ET EDGAR ingest stored nothing (no filings dated 12-17 until a manual run inserted 285). The container log could not say why: the app sets up no logging, so Python dropped every INFO line ("starting", "complete", "next run") and only errors showed. A run that worked and a run that never happened looked the same. This morning's deploy then replaced the container and its log.
+**Decision:** `scheduler_service` configures its own logger at INFO with one stream handler, set up at start-up even when the scheduler is disabled. Nothing else changes. The manual run is safe because the ingest skips accessions it already holds.
+**Not decided:** the cause of the missed 12-18 run is unknown. If Monday 2026-12-21 shows "edgar_ingest starting/complete" in the log and new filings, it was a one-off; if not, the new log lines will say why.
+
 ## INF-035 — Calibration day counts trading days, not weekdays (2026-12-17)
 
 **Decision:** the public calibration-day counter counts completed NYSE trading days since the 2026-06-18 launch. Weekends and stock-market holidays are not counted.

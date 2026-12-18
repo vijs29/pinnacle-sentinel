@@ -113,9 +113,25 @@ def _quant_flags_job():
     _run_safely("quant_flags", generate_quant_flags)
 
 
+def _configure_logging() -> None:
+    """Make this module's INFO lines (job starting, job complete, next run) reach the container log.
+
+    The app sets up no logging, so Python drops INFO lines and only errors showed. A job that ran
+    fine and a job that never ran looked the same (found 2026-12-18, INF-040). Idempotent: one handler.
+    """
+    log = logging.getLogger(__name__)
+    log.setLevel(logging.INFO)
+    if not any(getattr(h, "_pinnacle_scheduler", False) for h in log.handlers):
+        handler = logging.StreamHandler()
+        handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
+        handler._pinnacle_scheduler = True
+        log.addHandler(handler)
+
+
 def start_scheduler() -> None:
     """Idempotent; call from FastAPI startup. No-op unless ENABLE_SCHEDULER=1."""
     global _scheduler
+    _configure_logging()
     if os.getenv("ENABLE_SCHEDULER", "0") != "1":
         logger.info("scheduler: disabled (set ENABLE_SCHEDULER=1 to enable)")
         return

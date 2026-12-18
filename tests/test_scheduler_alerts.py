@@ -65,3 +65,44 @@ def test_send_push_posts_the_message_and_survives_network_errors(monkeypatch):
     def down(*a, **k): raise OSError("down")
     monkeypatch.setattr(alerts.urllib.request, "urlopen", down)
     assert alerts.send_push("Title", "Body") is False
+
+
+# ---- INF-040: the scheduler's INFO lines must reach the container log ----
+
+def _scheduler_handlers():
+    import logging
+    return [h for h in logging.getLogger(ss.__name__).handlers if getattr(h, "_pinnacle_scheduler", False)]
+
+
+@pytest.fixture
+def clean_scheduler_logger():
+    import logging
+    log = logging.getLogger(ss.__name__)
+    saved_handlers, saved_level = list(log.handlers), log.level
+    log.handlers = [h for h in log.handlers if not getattr(h, "_pinnacle_scheduler", False)]
+    yield log
+    log.handlers, log.level = saved_handlers, saved_level
+
+
+def test_configure_logging_enables_info_with_one_handler(clean_scheduler_logger):
+    import logging
+    ss._configure_logging()
+    ss._configure_logging()
+    assert clean_scheduler_logger.level == logging.INFO
+    assert len(_scheduler_handlers()) == 1
+
+
+def test_job_start_and_finish_lines_are_written_to_the_log(clean_scheduler_logger):
+    import io
+    ss._configure_logging()
+    stream = io.StringIO()
+    _scheduler_handlers()[0].stream = stream
+    ss._run_safely("demo_job", lambda: None)
+    out = stream.getvalue()
+    assert "scheduler: demo_job starting" in out and "scheduler: demo_job complete" in out
+
+
+def test_start_scheduler_turns_logging_on_even_when_disabled(clean_scheduler_logger, monkeypatch):
+    monkeypatch.delenv("ENABLE_SCHEDULER", raising=False)
+    ss.start_scheduler()
+    assert len(_scheduler_handlers()) == 1
