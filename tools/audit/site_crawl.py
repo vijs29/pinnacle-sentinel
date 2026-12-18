@@ -21,7 +21,10 @@ import os, re, sys, json, time
 from datetime import date, datetime
 from pathlib import Path
 
-BASE = os.getenv("SITE_URL", "http://localhost:5174").rstrip("/")
+sys.path.insert(0, str(Path(__file__).parent))
+from site_style import STYLE_JS, format_style_report   # style baseline (INF-038): measured, never flagged
+
+BASE =os.getenv("SITE_URL", "http://localhost:5174").rstrip("/")
 APP_JSX = Path(os.getenv("APP_JSX", "ui/src/App.jsx"))
 STALE_DAYS = int(os.getenv("STALE_DAYS", "5"))
 ALLOW_DUP = set(filter(None, os.getenv("ALLOW_DUP_MENU", "/universe").split(",")))
@@ -278,6 +281,7 @@ def main():
     today = date.today()
     page_text = {}
     page_links = {}
+    styles = {}
     print(f"Crawling {BASE} — {len(routes)} routes from {APP_JSX}\n")
 
     with sync_playwright() as pw:
@@ -303,6 +307,10 @@ def main():
                 if final == r:
                     for lvl, msg in format_layout(pg.evaluate(LAYOUT_JS, dict(LAYOUT_CFG, phone=False)), "desktop"):
                         flag(lvl, r, msg)
+                    try:
+                        styles[r] = pg.evaluate(STYLE_JS)
+                    except Exception as e:      # a style measurement must never fail the crawl
+                        flag("INFO", r, f"style measurement skipped: {str(e)[:80]}")
                 low = text.lower()
                 if final != r and r in GATED and final == "/login":
                     flag("INFO", r, "requires login in production — redirect to /login is expected")
@@ -429,8 +437,11 @@ def main():
     lines = [f"# Site crawl report", f"Generated: {datetime.now():%Y-%m-%d %H:%M}  Target: {BASE}",
              f"\n- Errors: {len(errors)}\n- Warnings: {len(warnings)}\n- Info: {len(info)}\n",
              "## Errors", *(errors or ["none"]), "\n## Warnings", *(warnings or ["none"]),
-             "\n## Info", *info]
+             "\n## Info", *info, *format_style_report(styles)]
     OUT.write_text("\n".join(lines), encoding="utf-8")
+    (OUT.parent / "site_style_baseline.json").write_text(json.dumps(
+        {"target": BASE, "generated": f"{datetime.now():%Y-%m-%d %H:%M}", "pages": styles}, indent=1, sort_keys=True), encoding="utf-8")
+    print("\n".join(format_style_report(styles)))
     print(f"\n{len(errors)} errors, {len(warnings)} warnings → {OUT}")
     sys.exit(1 if errors else 0)
 

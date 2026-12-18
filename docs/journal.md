@@ -5,6 +5,10 @@
 
 ---
 
+## 2026-12-18 — Site crawler measures font sizes, colours, contrast and page length (INF-038)
+
+The shared `tools/audit/site_crawl.py` (same file in all five platform repos) now also measures each page's text: size, colour, contrast and page height, and writes a "Style baseline" section plus `site_style_baseline.json` (git-ignored). New file `tools/audit/site_style.py` and `tests/test_site_style.py` (browser tests skip where Playwright is not installed). Read-only; exit code unchanged. Decision, method and plan (shared standard, then enforcement) are in pinnacle-infra decisions INF-038.
+
 ## 2026-12-17 — Public calibration day now counts trading days only (INF-035)
 
 The public "calibration day" counter on `/api/stats` counted every weekday since the 2026-06-18 launch, so market holidays were counted as trading days. The count on 2026-12-17 read 130; the correct count is 126 (holidays not counted: 2026-06-19, 2026-07-03, 2026-09-07, 2026-11-26). The counter was a copy of the same weekday-only loop in all four products (Sentinel is one of them).

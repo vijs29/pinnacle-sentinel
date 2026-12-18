@@ -13,3 +13,4 @@ sentinel_dump.sql
 .envrc
 .venv-sentinel/
 tools/audit/site_crawl_report.md
+tools/audit/site_style_baseline.json
