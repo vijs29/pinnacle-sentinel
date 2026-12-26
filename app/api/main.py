@@ -398,14 +398,16 @@ def get_stats():
 
     db = SessionLocal()
     try:
-        from app.services_counts import exact_counts
+        from app.services_counts import exact_counts, distinct_counts
         counts = exact_counts(db)
+        distinct = distinct_counts(db)
         return {
             "filings_processed": counts.get("pinnacle_sentinel_filings", 0),
             "financial_facts":   counts.get("pinnacle_sentinel_financial_facts", 0),
             "flag_events":       counts.get("pinnacle_sentinel_flag_events", 0),
-            "companies_scored":  counts.get("pinnacle_sentinel_quant_scores", 0),
-            "flag_types":        4,
+            "companies_monitored": distinct.get("companies_monitored", 0),   # distinct companies with filings
+            "companies_scored":  distinct.get("companies_scored", 0),       # distinct companies, not score rows
+            "flag_types":        distinct.get("flag_types", 0),
             "calibration_day":   trading_days,
         }
     finally:

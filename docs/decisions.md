@@ -10,6 +10,18 @@
 
 ---
 
+## D-NUMBERS-004 — Sentinel's company, flag-type and score counts are counted, not typed (2026-12-26)
+
+**Found by:** the By the Numbers brief (Vijay, 2026-12-25: "verify and correct everywhere"). Dated note under D-212: done 2026-12-26 by the Case Library session. Values read from the server (read-only SQL) the same day.
+
+**What was wrong:** the Landing page typed "503" companies monitored. 503 is the number of index constituents on the Wikipedia list the universe builder parses; the server holds filings for **500** distinct companies (cik), financial facts for 500, flags for 498 and scores for 489. `/api/stats` typed `flag_types` 4 (server: 14 distinct types in 18,522 flag events) and counted score rows (9,155) as `companies_scored`.
+
+**Decision:** `/api/stats` counts: new `distinct_counts` in `app/services_counts.py` (exact `COUNT(DISTINCT ...)`, missing table or column = 0, 5-minute cache), new field `companies_monitored` (distinct companies with filings), `flag_types` and `companies_scored` counted. The Landing page reads `companies_monitored` from `/api/stats` and shows a dash when it is unavailable. METHODOLOGY now says 500 companies counted from the 503 constituents.
+
+**Why 503 and 500 (checked in `app/config/universe.csv`):** 503 tickers, 500 distinct CIKs. Three companies appear under two share classes each: Alphabet (GOOGL, GOOG), Fox Corporation (FOXA, FOX), News Corp (NWSA, NWS). Nothing is missing; SEC filings are per company.
+
+**Tests:** `tests/test_distinct_counts.py`, `ui/tests/numbers.test.js`; mutation checks 7 of 7 caught.
+
 ## INF-040 — The scheduler writes its INFO lines to the container log (2026-12-18)
 **Finding:** the 2026-12-18 6:00am ET EDGAR ingest stored nothing (no filings dated 12-17 until a manual run inserted 285). The container log could not say why: the app sets up no logging, so Python dropped every INFO line ("starting", "complete", "next run") and only errors showed. A run that worked and a run that never happened looked the same. This morning's deploy then replaced the container and its log.
 **Decision:** `scheduler_service` configures its own logger at INFO with one stream handler, set up at start-up even when the scheduler is disabled. Nothing else changes. The manual run is safe because the ingest skips accessions it already holds.

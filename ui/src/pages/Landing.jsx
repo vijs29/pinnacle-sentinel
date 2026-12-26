@@ -78,6 +78,7 @@ function FlagTape({ flags }) {
 export default function Landing() {
   const navigate = useNavigate()
   const [summary, setSummary] = useState(null)
+  const [stats, setStats] = useState(null)
   const [recentFlags, setRecentFlags] = useState([])
   const [loading, setLoading] = useState(true)
 
@@ -89,10 +90,12 @@ export default function Landing() {
     // not a bug, just a mismatch in how often each type refreshes.
     Promise.all([
       apiFetch('/api/flags/summary').catch(() => null),
+      apiFetch('/api/stats').catch(() => null),
       apiFetch('/api/filings?limit=10&flag_type=late_filing').catch(() => []),
       apiFetch('/api/filings?limit=10&flag_type=altman_distress').catch(() => []),
-    ]).then(([summaryData, disclosureFlags, quantFlags]) => {
+    ]).then(([summaryData, statsData, disclosureFlags, quantFlags]) => {
       setSummary(summaryData)
+      setStats(statsData)
       const merged = []
       const d = Array.isArray(disclosureFlags) ? disclosureFlags : []
       const q = Array.isArray(quantFlags) ? quantFlags : []
@@ -145,7 +148,7 @@ export default function Landing() {
           maxWidth: 860, margin: '0 auto 64px', padding: '0 24px',
           display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16,
         }}>
-          <StatCard label="Companies monitored" value="503" sub="S&P 500 universe" />
+          <StatCard label="Companies monitored" value={stats?.companies_monitored?.toLocaleString() ?? '—'} sub="S&P 500 universe" />
           <StatCard label="Flags detected" value={summary.total?.toLocaleString() ?? '—'} sub="disclosure + quantitative" />
           <StatCard label="Red-flag types" value={Object.keys(summary.counts || {}).length || '—'} sub="text + financial-ratio" />
         </div>

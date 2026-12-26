@@ -86,7 +86,7 @@ is a disclosed null result, not a hidden failure.
 ## What Sentinel Claims (and What It Does Not)
 
 **Claims:**
-- Detects structured red flags in SEC filings across 503 S&P 500 companies
+- Detects structured red flags in SEC filings across 500 S&P 500 companies (503 tickers: Alphabet, Fox Corporation and News Corp are listed under two share classes each; 500 counted on the server 2026-12-26)
 - 9 disclosure-based flags + 3 quantitative flags (12 total, all in production)
 - Confluence scoring: 1 flag = WATCH, 2+ flags = ALERT
 - 365,387+ filings ingested, 2,746 flag events detected
@@ -177,7 +177,7 @@ is a disclosed null result, not a hidden failure.
 
 ## Data Sources
 
-- **SEC EDGAR submissions API** — 503 S&P 500 companies, 4 form types (8-K, NT 10-K, NT 10-Q, Form 4)
+- **SEC EDGAR submissions API** — 500 S&P 500 companies (503 constituents on the list), 4 form types (8-K, NT 10-K, NT 10-Q, Form 4)
 - **SEC EDGAR XBRL companyfacts API** — financial facts for quantitative scoring
 - **No paid data sources** — EDGAR is free and public
 
@@ -199,7 +199,7 @@ When Stage 4 begins:
 2. **CFO resignation precision** — keyword-based, some false positives (documented)
 3. **Form 4 duplicate issue** — sequential-ID duplicate rows for some filings, root cause pending (D-019)
 4. **NLP gap** — going concern uses footnote detection, not full NLP
-5. **Universe limited to S&P 500** — 503 companies, not full market
+5. **Universe limited to S&P 500** — 500 companies (503 constituents on the list), not full market
 
 ---
 

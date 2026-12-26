@@ -33,3 +33,43 @@ def exact_counts(db, ttl=300, tables=TABLES):
     if ttl:
         _cache["at"], _cache["counts"] = now, dict(counts)
     return counts
+
+
+# Counts of DISTINCT things (D-NUMBERS-002). name -> (table, column, day column or None).
+# With a day column the count covers only the latest day in the table (today's universe, not every
+# symbol that was ever scanned).
+DISTINCT = {
+    "companies_monitored":     ("pinnacle_sentinel_filings", "cik", None),
+    "companies_scored":        ("pinnacle_sentinel_quant_scores", "cik", None),
+    "flag_types":              ("pinnacle_sentinel_flag_events", "flag_type", None),
+}
+
+_dcache = {"at": None, "counts": None}
+
+
+def _day(col):
+    return f"substr(CAST({col} AS TEXT), 1, 10)"
+
+
+def distinct_counts(db, ttl=300, specs=DISTINCT):
+    """{name: exact COUNT(DISTINCT column)}; a missing table or column counts as 0, never an error."""
+    now = time.monotonic()
+    if ttl and _dcache["counts"] is not None and _dcache["at"] is not None and now - _dcache["at"] < ttl:
+        return dict(_dcache["counts"])
+    inspector = inspect(db.get_bind())
+    counts = {}
+    for name, (table, col, day) in specs.items():
+        counts[name] = 0
+        if not inspector.has_table(table):
+            continue
+        sql = f'SELECT COUNT(DISTINCT "{col}") FROM "{table}"'
+        if day:
+            sql += f' WHERE {_day(day)} = (SELECT MAX({_day(day)}) FROM "{table}")'
+        try:
+            counts[name] = int(db.execute(text(sql)).scalar() or 0)
+        except Exception:
+            db.rollback()
+    if ttl:
+        _dcache["at"], _dcache["counts"] = now, dict(counts)
+    return counts
+
