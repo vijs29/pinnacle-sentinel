@@ -16,6 +16,8 @@
 
 **What was wrong:** the Landing page typed "503" companies monitored. 503 is the number of index constituents on the Wikipedia list the universe builder parses; the server holds filings for **500** distinct companies (cik), financial facts for 500, flags for 498 and scores for 489. `/api/stats` typed `flag_types` 4 (server: 14 distinct types in 18,522 flag events) and counted score rows (9,155) as `companies_scored`.
 
+**Why 489 scored of 500 (server counts, 2026-12-26):** the 11 unscored companies (BSX, FCX, FOXA, HONA, ITW, MNST, PNC, Q, SPG, TFC, VTRS) each lack at least one figure the scoring formulas need: no net income figure (ITW, MNST, SPG), no current assets figure (PNC, TFC, SPG), no total liabilities figure (BSX, FOXA, ITW, MNST), or a short history (HONA 3, Q 8 and VTRS 35 yearly asset facts, against about 93 for the rest). Which skip rule fires for each was not traced.
+
 **Decision:** `/api/stats` counts: new `distinct_counts` in `app/services_counts.py` (exact `COUNT(DISTINCT ...)`, missing table or column = 0, 5-minute cache), new field `companies_monitored` (distinct companies with filings), `flag_types` and `companies_scored` counted. The Landing page reads `companies_monitored` from `/api/stats` and shows a dash when it is unavailable. METHODOLOGY now says 500 companies counted from the 503 constituents.
 
 **Why 503 and 500 (checked in `app/config/universe.csv`):** 503 tickers, 500 distinct CIKs. Three companies appear under two share classes each: Alphabet (GOOGL, GOOG), Fox Corporation (FOXA, FOX), News Corp (NWSA, NWS). Nothing is missing; SEC filings are per company.

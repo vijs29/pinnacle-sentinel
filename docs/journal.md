@@ -7,7 +7,7 @@
 
 ## 2026-12-26 — Companies monitored, flag types and companies scored are counted (D-NUMBERS-004)
 
-Server counts (read-only): 500 distinct companies with filings, 500 with financial facts, 498 with flags, 489 scored (9,155 score rows), 14 flag types over 18,522 flag events. The Landing page had typed 503 (the index constituent count) and `/api/stats` had typed 4 flag types and counted rows as companies. Now counted; the page shows 500 after deploy. The 503 vs 500 gap is three companies with two share classes each: Alphabet, Fox Corporation, News Corp (universe.csv: 503 tickers, 500 CIKs).
+Server counts (read-only): 500 distinct companies with filings, 500 with financial facts, 498 with flags, 489 scored (9,155 score rows), 14 flag types over 18,522 flag events. The Landing page had typed 503 (the index constituent count) and `/api/stats` had typed 4 flag types and counted rows as companies. Now counted; the page shows 500 after deploy. The 503 vs 500 gap is three companies with two share classes each: Alphabet, Fox Corporation, News Corp (universe.csv: 503 tickers, 500 CIKs). 489 of the 500 are scored; the other 11 lack a figure the formulas need (no net income, current assets or total liabilities figure, or a short history).
 
 ## 2026-12-18 — Missing 12-17 filings backfilled; scheduler logging fixed (INF-040)
 
