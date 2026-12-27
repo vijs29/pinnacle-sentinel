@@ -40,9 +40,11 @@ export default function Methodology() {
         </h1>
         <p style={pText}>
           Pinnacle Sentinel, Pinnacle Veridia, and Pinnacle Quant are independently useful
-          products that also share a common risk layer. Each one answers a different
-          question about the same underlying risk -- together, they form a composite
-          filter no single product can provide alone.
+          products. Each one answers a different question about the same underlying risk.
+          One link between them is live today: Pinnacle Veridia's volatility flag moves a
+          Pinnacle Quant BUY signal to WATCH. Pinnacle Sentinel's flags are shown on this
+          site and on the Pinnacle Hub, but they do not change any Pinnacle Quant signal
+          yet. Linking them, and a combined risk score, are planned and not built.
         </p>
 
         <div style={{
@@ -51,7 +53,7 @@ export default function Methodology() {
         }}>
           <ProductCard
             name="Pinnacle Sentinel" accent="var(--red)"
-            question="What's wrong with this company?"
+            question="What has this company disclosed?"
             desc="SEC filing red flags -- disclosure-based and financial-ratio-based."
           />
           <ProductCard
@@ -61,16 +63,27 @@ export default function Methodology() {
           />
           <ProductCard
             name="Pinnacle Quant" accent="var(--gold-400)"
-            question="When should I act on this signal?"
-            desc="Price-based signals, downweighted when risk context says caution."
+            question="What do the price signals say?"
+            desc="Price-based signals, shown at WATCH level when Pinnacle Veridia flags elevated uncertainty."
           />
         </div>
 
-        <Section title="Composite Risk Score -- 1 to 12">
+        <Section title="Composite Risk Score -- 1 to 12 (planned, not built yet)">
+          <div style={{
+            fontSize: 12.5, color: 'var(--text-muted)', lineHeight: 1.6,
+            background: 'rgba(212,68,63,0.06)', border: '1px solid rgba(212,68,63,0.2)',
+            borderRadius: 8, padding: '12px 14px', marginBottom: 16,
+          }}>
+            <b style={{ color: 'var(--text-secondary)' }}>Status:</b> no composite score is
+            calculated today, and Pinnacle Sentinel's flags do not change any signal. What is
+            live is one link: Pinnacle Veridia's wide-band flag moves a Pinnacle Quant BUY to
+            WATCH (the evidence is below). The rest of this section is the design we intend
+            to build.
+          </div>
           <p style={pText}>
-            The composite risk score combines signals from all three products into a
-            single number from 1 to 12. It is a <b>risk filter, not a prediction</b> --
-            a high score means the environment is unfavorable for a bullish signal to
+            The composite risk score would combine signals from all three products into a
+            single number from 1 to 12. It would be a <b>risk filter, not a prediction</b> --
+            a high score would mean the environment is unfavorable for a bullish signal to
             succeed, not that the stock will definitely fall.
           </p>
 
@@ -80,7 +93,7 @@ export default function Methodology() {
                 <tr style={{ borderBottom: '1px solid var(--border-light)' }}>
                   <th style={thStyle}>Score</th>
                   <th style={thStyle}>Label</th>
-                  <th style={thStyle}>What Pinnacle Quant does</th>
+                  <th style={thStyle}>What Pinnacle Quant would do (planned)</th>
                 </tr>
               </thead>
               <tbody>
@@ -96,12 +109,12 @@ export default function Methodology() {
           </div>
 
           <p style={pText}>
-            <b>How the 12 points are built:</b> Pinnacle Sentinel's 9 disclosure-based
-            flags are grouped and capped at <b>+6</b> total, however many fire at once --
+            <b>How the 12 points would be built:</b> Pinnacle Sentinel's 9 disclosure-based
+            flags would be grouped and capped at <b>+6</b> total, however many fire at once --
             so one flag and five flags don't both trivially hit the ceiling. Pinnacle
-            Sentinel's 3 quantitative flags contribute up to <b>+3</b>. Pinnacle Veridia's
-            VaR wide-band flag contributes a flat <b>+2</b>. Pinnacle Quant's own signal
-            direction contributes up to <b>+1</b>. Maximum possible: 6 + 3 + 2 + 1 = 12,
+            Sentinel's 3 quantitative flags would contribute up to <b>+3</b>. Pinnacle Veridia's
+            VaR wide-band flag would contribute a flat <b>+2</b>. Pinnacle Quant's own signal
+            direction would contribute up to <b>+1</b>. Maximum possible: 6 + 3 + 2 + 1 = 12,
             requiring every factor across all three products to fire at the same time --
             deliberately rare.
           </p>
@@ -122,10 +135,10 @@ export default function Methodology() {
             background: 'rgba(212,68,63,0.06)', border: '1px solid rgba(212,68,63,0.2)',
             borderRadius: 8, padding: '12px 14px', marginTop: 16,
           }}>
-            <b style={{ color: 'var(--text-secondary)' }}>What we don't claim:</b> a score of
-            8 does not mean the stock will fall. It means multiple independent systems are
-            simultaneously flagging elevated risk. The Pinnacle Sentinel-derived points in
-            this score are not yet validated the way Pinnacle Veridia's is -- they're a
+            <b style={{ color: 'var(--text-secondary)' }}>What we don't claim:</b> once built,
+            a score of 8 would not mean the stock will fall. It would mean multiple independent
+            systems are simultaneously flagging elevated risk. The Pinnacle Sentinel-derived points
+            in this score are not yet validated the way Pinnacle Veridia's is -- they're a
             defensible prior based on known fraud-detection literature and causal logic,
             pending its own before/after backtest once Pinnacle Sentinel has enough live
             flagging history. The score is an input to your decision, not a verdict.

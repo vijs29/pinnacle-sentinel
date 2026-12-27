@@ -45,11 +45,12 @@ export const flagByKey = key => FLAGS.find(f => f.key === key) || null
 export const tierFor = key => (SEVERE_FLAG_TYPES.has(key) ? 'ALERT' : 'WATCH')
 export const pageFor = f => (f.slug ? `/flags/${f.slug}` : f.page || null)
 
-// Composite risk score bands (shown on the Methodology page and the Scoring page).
+// Composite risk score bands (shown on the Methodology page and the Scoring page). PLANNED, NOT BUILT (2026-12-27):
+// no code calculates this score yet, so every action below describes the design, never current behaviour.
 export const SCORE_BANDS = [
-  { range: '1-2',   label: 'Clean',    color: 'var(--green)',  action: 'BUY recorded normally' },
-  { range: '3-4',   label: 'Elevated', color: 'var(--amber)',  action: 'BUY → WATCH' },
-  { range: '5-6',   label: 'High',     color: 'var(--red)',    action: 'BUY → AVOID' },
-  { range: '7-9',   label: 'Severe',   color: 'var(--red)',    action: 'BUY → AVOID, full breakdown shown' },
-  { range: '10-12', label: 'Extreme',  color: '#ff5c5c',       action: 'BUY → AVOID, prominent warning' },
+  { range: '1-2',   label: 'Clean',    color: 'var(--green)',  action: 'Bullish signal shown as it is' },
+  { range: '3-4',   label: 'Elevated', color: 'var(--amber)',  action: 'Bullish signal shown at WATCH level' },
+  { range: '5-6',   label: 'High',     color: 'var(--red)',    action: 'Bullish signal shown as a weak signal' },
+  { range: '7-9',   label: 'Severe',   color: 'var(--red)',    action: 'Shown as a weak signal, with the full breakdown' },
+  { range: '10-12', label: 'Extreme',  color: '#ff5c5c',       action: 'Shown as a weak signal, with a prominent warning' },
 ]

@@ -29,7 +29,7 @@ export default function App() {
         <Route path="/infrastructure" element={<Infrastructure />} />
         <Route path="/universe" element={<Universe />} />
         <Route path="/platform-methodology" element={<PlatformMethodology />} />
-        <Route path="/portfolios" element={<ComingSoon title="Model Portfolios" description="8 pre-built portfolios from our 126-ticker universe — tracking signal strength, portfolio VaR, and governance risk simultaneously. Live track record updated daily." eta="Q3 2026" />} />
+        <Route path="/portfolios" element={<ComingSoon title="Model Portfolios" description="8 pre-built portfolios from our stock universe — tracking signal strength, portfolio VaR, and governance risk simultaneously. Live track record updated daily." eta="Q3 2026" />} />
         <Route path="/platform-intelligence" element={<PlatformIntelligence />} />
         <Route path="/validation" element={<Validation />} />
         <Route path="/scoring" element={<Scoring />} />

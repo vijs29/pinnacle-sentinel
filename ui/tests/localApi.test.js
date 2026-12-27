@@ -10,8 +10,11 @@ test('Platform Methodology fetches through BASE_URL, not a bare relative path', 
   assert.doesNotMatch(s, /fetch\('\/api\/platform\/methodology'\)/)
 })
 
-test('Universe uses the local backend in dev and the live hub in production', () => {
-  assert.match(src('Universe.jsx'), /import\.meta\.env\.DEV \? BASE_URL : 'https:\/\/platform\.pinnacletranscore\.com'/)
+test('Universe is a redirect to the live hub page and reads no data of its own (D-UNIVERSE-HUB-001)', () => {
+  // It used to read the local backend in dev and the hub in production; the page is now retired in favour of the Hub's.
+  const s = src('Universe.jsx')
+  assert.match(s, /window\.location\.replace\(HUB_UNIVERSE_URL\)/)
+  assert.doesNotMatch(s, /fetch\(|BASE_URL/)
 })
 
 test('Platform Intelligence never bypasses the login gate, even in dev', () => {

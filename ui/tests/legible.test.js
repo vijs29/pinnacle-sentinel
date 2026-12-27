@@ -30,7 +30,7 @@ test('both stylesheets load after index.css', () => {
 })
 
 test('colours on dark pages are never dimmer than the crawler allows', () => {
-  assert.match(read('src/pages/Universe.jsx'), /muted: '#94a3b8'/)
+  // (the Universe page no longer has colours of its own: it redirects to the Hub page, D-UNIVERSE-HUB-001)
   assert.ok(!read('src/lib/flagInfo.js').includes('#8b1a1a'), 'dark red on a dark page (contrast 2.1)')
   assert.match(read('src/lib/flagInfo.js'), /label: 'Extreme',\s+color: '#ff5c5c'/)
 })

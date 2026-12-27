@@ -39,7 +39,7 @@ const DROPDOWNS = [
     key: 'portfolios',
     label: 'Portfolios',
     links: [
-      { path: '/universe',    label: 'Universe — 126 tickers' },
+      { path: '/universe',    label: 'Universe (on the Pinnacle Hub)' },
       { path: '/portfolios',  label: 'Model Portfolios' },
     ],
   },

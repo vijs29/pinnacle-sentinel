@@ -7,6 +7,11 @@ validated per FOUNDER_OPERATING_MANUAL.md's own standard.
 
 ---
 
+## Open (2026-12-27, D-CLAIMS-001)
+- [ ] After the redirect has been live for a while and nothing uses it, retire the backend `/api/universe` route in `app/api/main.py` (and its test, if any).
+- [ ] When the composite score is actually built, replace "planned, not built yet" with what it does, and extend `truthfulClaims.test.js` to check the claim against the code.
+
+
 ## Open — confirm the scheduler runs and logs (INF-040)
 Sentinel deployed 2026-12-18 (logging live, `calibration_day` 127 on the live site). On Monday 2026-12-21 after 6:00am ET read the container log for "scheduler: edgar_ingest starting" and "complete": each must appear exactly ONCE (the 12-18 start-up log showed two application start-ups 2 seconds apart, both process [1], RestartCount 0; sequential, not two schedulers, but not explained). Confirm `sentinel_filings_freshness` stays ok. If the run is missing again, the log now shows why; fix it at the source.
 

@@ -291,6 +291,9 @@ Full architecture, pipeline diagram, and design rationale documented in:
 
 ---
 
+## What is live and what is planned between the products (D-CLAIMS-001, 2026-12-27)
+Live: Pinnacle Veridia's wide-band flag moves a Pinnacle Quant BUY signal to WATCH (D-016). Not live: any effect of Sentinel's flags on a Quant signal, and the composite 1-to-12 risk score. The public Methodology and Scoring pages say so ("planned, not built yet"); the score bands describe a design. The Universe view is the Pinnacle Hub's page; this site's /universe redirects to it. A claim about how the products work together must be checked in the code before it goes on a page; `ui/tests/truthfulClaims.test.js` fails if the planned-not-built wording is removed.
+
 ## Version History
 
 > **Note to future Claude:** Add newest version at the top of this table.

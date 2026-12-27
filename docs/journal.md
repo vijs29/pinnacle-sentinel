@@ -5,6 +5,9 @@
 
 ---
 
+## 2026-12-27 — D-CLAIMS-001: no claim of a composite score that does not exist; Universe moved to the Hub
+Platform quality review found Methodology and Scoring describing a composite risk score and Sentinel-driven BUY-to-AVOID downgrades that no code performs. Rewrote them as "planned, not built yet", kept the one live Veridia link, made the Universe page a redirect to the Hub page, removed the typed "126 tickers". New test file `ui/tests/truthfulClaims.test.js`; 21 breaks caught; `npm test` 30 of 30. Not yet committed or deployed.
+
 ## 2026-12-26 — Companies monitored, flag types and companies scored are counted (D-NUMBERS-004)
 
 Server counts (read-only): 500 distinct companies with filings, 500 with financial facts, 498 with flags, 489 scored (9,155 score rows), 14 flag types over 18,522 flag events. The Landing page had typed 503 (the index constituent count) and `/api/stats` had typed 4 flag types and counted rows as companies. Now counted; the page shows 500 after deploy. The 503 vs 500 gap is three companies with two share classes each: Alphabet, Fox Corporation, News Corp (universe.csv: 503 tickers, 500 CIKs). 489 of the 500 are scored; the other 11 lack a figure the formulas need (no net income, current assets or total liabilities figure, or a short history).
