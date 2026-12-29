@@ -7,6 +7,9 @@ validated per FOUNDER_OPERATING_MANUAL.md's own standard.
 
 ---
 
+## Open — Trading days (D-TRADINGDAYS-001, 2026-12-28)
+- [ ] (D-TRADINGDAYS-001) Re-date flags built from annual figures to the filing's acceptance date; then copy `app/trading_calendar.py` from the Hub with a byte-identity test and write the grading job for 63, 126 and 252 trading days; owner confirms the start price (close of day 0).
+
 ## Open (2026-12-27, D-CLAIMS-001)
 - [ ] After the redirect has been live for a while and nothing uses it, retire the backend `/api/universe` route in `app/api/main.py` (and its test, if any).
 - [ ] When the composite score is actually built, replace "planned, not built yet" with what it does, and extend `truthfulClaims.test.js` to check the claim against the code.

@@ -5,6 +5,9 @@
 
 ---
 
+## 2026-12-28 (night) — D-TRADINGDAYS-001: trading-days rules
+Documentation only: the trading-days rules (Hub D-TRADINGDAYS-001) added to this repository's methodology, and the planned calendar-day grading marked superseded. No code or data changed.
+
 ## 2026-12-27 — D-CLAIMS-001: no claim of a composite score that does not exist; Universe moved to the Hub
 Platform quality review found Methodology and Scoring describing a composite risk score and Sentinel-driven BUY-to-AVOID downgrades that no code performs. Rewrote them as "planned, not built yet", kept the one live Veridia link, made the Universe page a redirect to the Hub page, removed the typed "126 tickers". New test file `ui/tests/truthfulClaims.test.js`; 21 breaks caught; `npm test` 30 of 30. Not yet committed or deployed.
 

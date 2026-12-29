@@ -185,6 +185,8 @@ is a disclosed null result, not a hidden failure.
 
 ## Outcome Grading (Planned)
 
+> Superseded 2026-12-28: the periods below (T+30, T+90, T+180, T+365 calendar days) are replaced by 63, 126 and 252 trading days counted from the filing's acceptance date; see "How Sentinel counts holding periods" below.
+
 When Stage 4 begins:
 - Record price at flag date (T=0)
 - Grade at T+30, T+90, T+180, T+365 vs SPY
@@ -294,12 +296,35 @@ Full architecture, pipeline diagram, and design rationale documented in:
 ## What is live and what is planned between the products (D-CLAIMS-001, 2026-12-27)
 Live: Pinnacle Veridia's wide-band flag moves a Pinnacle Quant BUY signal to WATCH (D-016). Not live: any effect of Sentinel's flags on a Quant signal, and the composite 1-to-12 risk score. The public Methodology and Scoring pages say so ("planned, not built yet"); the score bands describe a design. The Universe view is the Pinnacle Hub's page; this site's /universe redirects to it. A claim about how the products work together must be checked in the code before it goes on a page; `ui/tests/truthfulClaims.test.js` fails if the planned-not-built wording is removed.
 
+## Trading days and holding periods (D-TRADINGDAYS-001, 2026-12-28)
+Every holding period on every Pinnacle product is counted in NYSE trading days from one shared calendar, never from the price rows a particular ticker happens to have. The rules below were agreed on 2026-12-28 and apply to every new series; results already stored are not changed. Each product's own section says what is built and what is not.
+
+### The rules
+1. **One calendar.** Not trading days: weekends, the ten scheduled NYSE holidays (New Year's Day, Martin Luther King Jr. Day, Washington's Birthday, Good Friday, Memorial Day, Juneteenth from 2022, Independence Day, Labor Day, Thanksgiving, Christmas Day) and unscheduled closures (so far 2018-12-05 and 2025-01-09, national days of mourning). A holiday on a Saturday is observed on the Friday before and one on a Sunday on the Monday after; the exception is New Year's Day on a Saturday, which NYSE does not observe (2028). Half days count as full trading days, because they have a close and the close is what is graded. The calendar is checked against NYSE's published list for 2026 to 2029 and against known yearly counts (251 trading days in 2026, 250 in 2025), and it refuses any date outside 2017 to 2029.
+2. **Day 0 and day N.** Day 0 is the day the signal is made. Day 1 is the first trading day after it, and a period of N trading days ends at the close of day N. Example: a signal on Friday 2026-12-18 graded at 5 trading days ends at the close of Monday 2026-12-28, because Friday 25 December is closed.
+3. **Stock and benchmark start together.** The stock's start price and the benchmark's (SPY) start price are taken at the same moment, and both periods end at the same close.
+4. **Excess return** is the stock's return minus the benchmark's over exactly those dates, from dividend- and split-adjusted prices.
+5. **No silent gaps.** If the price for the end day is not there yet, the grader tries again for up to 5 more trading days (a starting value; each product's owner confirms it when the grader is built). After that the row is marked "not graded" with the reason. A stock that stopped trading before its end day is marked ungradable with that reason. A row is never graded on a different day.
+6. **Every graded row keeps its start date and its end date**, so anyone can check it against the calendar.
+7. **The calendar is checked against real prices.** Before grading, the calendar is compared with the benchmark's price bars. A trading day with no bar, or a bar on a day the calendar calls closed, stops grading and raises an alert, because the calendar would be missing a closure or a holiday.
+8. **Overlapping periods.** Daily signals share their long periods (63 and 252 days), so each result is published with the number of independent, non-overlapping periods behind it, and the statistics allow for the overlap.
+9. **Labels.** 5 trading days is shown as "1 week", 63 as "1 quarter" and 252 as "1 year", always with "trading days" beside it. A real year has 250 to 253 trading days.
+
+### Approved holding periods (2026-12-26)
+Quant 5, 63 and 252 trading days; Veridia 1, 5 and 10; Sentinel 63, 126 and 252. The 3-day and 21-day periods were dropped. Results already stored at 3, 5, 21 and 42 days are kept as they are and labelled as earlier series; each new period starts as a new forward series.
+
+## How Sentinel counts holding periods (D-TRADINGDAYS-001, 2026-12-28)
+Approved periods: 63, 126 and 252 trading days. They replace the planned T+30, T+90, T+180 and T+365 calendar-day grading. Day 0 is the day the SEC accepted the filing that produced the flag, never the end of the fiscal period the filing covers. A filing accepted at or after 4:00 pm Eastern, or on a day the market is closed, has as day 0 the next trading day. The start price is the close of day 0, for the stock and for the benchmark (proposed; confirmed when the grading job is built).
+**Why the filing date.** A 10-K arrives a median 51 days after its period ends (10th to 90th percentile: 38 to 59 days; 4,541 filings), longer than the whole 21-trading-day period dropped above. A flag built from annual figures and dated at the period end would let a result use information nobody had yet. Those flags are re-dated to the filing's acceptance date before anything is graded.
+**Status.** Nothing is graded yet (no flag has a price at filing). The calendar is built and tested in the Hub. Not built in Sentinel: the re-dating of flags built from annual figures, the copy of the calendar file and the grading job.
+
 ## Version History
 
 > **Note to future Claude:** Add newest version at the top of this table.
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 3.3 | Dec 2026 | Trading days and holding periods: shared rules and how Sentinel counts them (D-TRADINGDAYS-001). |
 | 3.1 | Nov 2026 | Site Crawl section (planned status). |
 | 3.2 | Nov 2026 | Site Crawl in use for Sentinel; Sentinel crawl settings; SEC User-Agent note. |
 | 2.0 | Aug 2026 | Six-State Signal Lifecycle section added. Earnings extraction methodology. Flag severity validation framework. |
