@@ -318,12 +318,30 @@ Approved periods: 63, 126 and 252 trading days. They replace the planned T+30, T
 **Why the filing date.** A 10-K arrives a median 51 days after its period ends (10th to 90th percentile: 38 to 59 days; 4,541 filings), longer than the whole 21-trading-day period dropped above. A flag built from annual figures and dated at the period end would let a result use information nobody had yet. Those flags are re-dated to the filing's acceptance date before anything is graded.
 **Status.** Nothing is graded yet (no flag has a price at filing). The calendar is built and tested in the Hub. Not built in Sentinel: the re-dating of flags built from annual figures, the copy of the calendar file and the grading job.
 
+## How every product is deployed (D-INF-UNIFY-001, 2026-12-31)
+Quant, Veridia, Sentinel and the Platform Hub are deployed by one process. It is the same steps in the same order for all four, so a deploy of any product can be checked the same way and none can be skipped by accident.
+
+**The steps.**
+1. **One deploy at a time.** The deploy takes a lock on the server first. If another deploy holds it, this one stops before changing anything. A failed deploy keeps the lock on purpose, so nothing is deployed over a half-finished one; a person looks at the server first and then releases it.
+2. **Dry run first.** Every deploy is first run in a mode that shows what would change and changes nothing. It never prints secrets.
+3. **Built on the server from the committed code.** The server pulls the latest commit of the product's `main` branch from GitHub and builds from that. Nothing built on a laptop is ever copied to the server, because a laptop build can be older than the code on GitHub and no one would notice.
+4. **A fresh build.** The product image is built with no cache, so what runs is always what was just pulled.
+5. **A health check from inside the container.** The new container must answer its own health address before the deploy goes on, with retries; if it does not, the deploy stops.
+6. **The Platform Hub's page.** The Hub is the one product whose web page is served from separate files. In the same run, after its API passed the health check, its page is built on the server in a throwaway container from the same commit and published; a build that produces no page publishes nothing.
+7. **A commit stamp.** The deploy writes the commit it just deployed to a public address, `/version.txt` on each product's site, so anyone can see which version is live.
+8. **A public check.** The last step reads that public address from outside the server. It must answer with the commit just deployed; a healthy container that the public site does not show (a stale proxy setting, a page that was not published) fails here and stops the deploy.
+
+**Verified afterwards.** The final verification of the run also loads the public address of all four products, and a separate verifier compares each product's published commit with the current `main` on GitHub (identical, or differing only in files the site does not serve, such as documents and tests).
+
+**Rules.** A deploy never uses a mode that prints differences of rendered files, because those files contain secrets. The access token used to pull code is hidden from all output. The deploy process is pinned by tests that fail if a product loses a step, the order changes, or the Hub's page is left out of the Hub deploy.
+
 ## Version History
 
 > **Note to future Claude:** Add newest version at the top of this table.
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 3.4 | Dec 2026 | How every product is deployed: one shared deploy process (D-INF-UNIFY-001). |
 | 3.3 | Dec 2026 | Trading days and holding periods: shared rules and how Sentinel counts them (D-TRADINGDAYS-001). |
 | 3.1 | Nov 2026 | Site Crawl section (planned status). |
 | 3.2 | Nov 2026 | Site Crawl in use for Sentinel; Sentinel crawl settings; SEC User-Agent note. |
